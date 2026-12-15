@@ -1,5 +1,5 @@
 local pnpm_root = vim.fn.system("pnpm root -g"):gsub("\n", "")
-local vue_language_server_path = pnpm_root .. "/@vue/language-server"
+local vue_typescript_plugin_path = vim.fs.normalize(pnpm_root .. "/../.pnpm/node_modules")
 
 -- servers with default config
 local servers = {
@@ -27,7 +27,7 @@ vim.lsp.config("ts_ls", {
 		plugins = {
 			{
 				name = "@vue/typescript-plugin",
-				location = vue_language_server_path,
+				location = vue_typescript_plugin_path,
 				languages = { "vue" },
 				configNamespace = "typescript",
 			},
@@ -56,6 +56,9 @@ vim.lsp.config("tailwindcss", {
 	},
 	settings = {
 		tailwindCSS = {
+			lint = {
+				cssConflict = "ignore",
+			},
 			experimental = {
 				classRegex = {
 					{ "cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]" },
@@ -100,7 +103,7 @@ vim.lsp.config("omnisharp", {
 
 -- elixir
 vim.lsp.config("elixirls", {
-	cmd = { "/Users/callumkloos/.local/share/nvim/mason/packages/elixir-ls/language_server.sh" },
+	cmd = { vim.fn.stdpath "data" .. "/mason/packages/elixir-ls/language_server.sh" },
 })
 
 -- enable all custom servers
@@ -109,3 +112,24 @@ vim.lsp.enable { "ts_ls", "vue_ls", "tailwindcss", "biome", "denols", "omnisharp
 -- Deno has some stupid semantic token highlighting built into
 -- the LSP, so we need to lower the priority of that
 vim.highlight.priorities.semantic_tokens = 95
+
+-- Come write OCaml with me
+vim.lsp.config["ocamllsp"] = {
+	cmd = { "ocamllsp" },
+	filetypes = {
+		"ocaml",
+		"ocaml.interface",
+		"ocaml.menhir",
+		"ocaml.ocamllex",
+		"dune",
+		"reason",
+	},
+	root_markers = {
+		{ "dune-project", "dune-workspace" },
+		{ "*.opam", "esy.json", "package.json" },
+		".git",
+	},
+	settings = {},
+}
+
+vim.lsp.enable "ocamllsp"

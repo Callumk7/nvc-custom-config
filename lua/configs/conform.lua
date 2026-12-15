@@ -40,4 +40,3 @@ local options = {
 }
 
 require("conform").setup(options)
-vim.notify("Config file loaded successfully!", vim.log.levels.INFO)

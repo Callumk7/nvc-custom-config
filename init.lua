@@ -8,8 +8,18 @@ vim.cmd "autocmd! nvim.popupmenu"
 local lazypath = vim.fn.stdpath "data" .. "/lazy/lazy.nvim"
 
 if not vim.loop.fs_stat(lazypath) then
+	local lockpath = vim.fn.stdpath "config" .. "/lazy-lock.json"
+	local lock = vim.fn.json_decode(table.concat(vim.fn.readfile(lockpath), "\n"))
+	local lazy_commit = assert(lock["lazy.nvim"].commit, "lazy.nvim commit missing from lockfile")
 	local repo = "https://github.com/folke/lazy.nvim.git"
-	vim.fn.system { "git", "clone", "--filter=blob:none", repo, "--branch=stable", lazypath }
+	vim.fn.system { "git", "clone", "--filter=blob:none", repo, lazypath }
+	if vim.v.shell_error ~= 0 then
+		error "Failed to clone lazy.nvim; bootstrap stopped"
+	end
+	vim.fn.system { "git", "-C", lazypath, "checkout", "--detach", lazy_commit }
+	if vim.v.shell_error ~= 0 then
+		error "Failed to check out locked lazy.nvim commit; bootstrap stopped"
+	end
 end
 
 vim.opt.rtp:prepend(lazypath)
