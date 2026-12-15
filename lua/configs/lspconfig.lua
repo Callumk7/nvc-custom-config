@@ -8,6 +8,7 @@ local servers = {
 	"bashls",
 	"astro",
 	"eslint",
+	"oxlint",
 	"jsonls",
 	"gopls",
 	"gleam",

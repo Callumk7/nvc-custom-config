@@ -1,6 +1,8 @@
 --type conform.options
 local options = {
 	formatters = {
+		-- Mason makes oxfmt available globally; only use it in projects that opt in.
+		oxfmt = { require_cwd = true },
 		biome = {
 			require_cwd = true,
 		},
@@ -14,19 +16,21 @@ local options = {
 
 	formatters_by_ft = {
 		lua = { "stylua" },
-		javascript = { "biome", "prettier", stop_after_first = true },
-		typescript = { "biome", "deno_fmt", "prettier", stop_after_first = true },
-		javascriptreact = { "biome", "prettier", stop_after_first = true },
-		typescriptreact = { "biome", "prettier", stop_after_first = true },
-		vue = { "prettier", stop_after_first = true },
-		css = { "biome", "prettier", stop_after_first = true },
-		html = { "biome", "prettier", stop_after_first = true },
-		markdown = { "prettier" },
-		json = { "biome", "prettier", stop_after_first = true },
+		javascript = { "oxfmt", "biome", "prettier", stop_after_first = true },
+		typescript = { "oxfmt", "biome", "deno_fmt", "prettier", stop_after_first = true },
+		javascriptreact = { "oxfmt", "biome", "prettier", stop_after_first = true },
+		typescriptreact = { "oxfmt", "biome", "prettier", stop_after_first = true },
+		vue = { "oxfmt", "prettier", stop_after_first = true },
+		css = { "oxfmt", "biome", "prettier", stop_after_first = true },
+		html = { "oxfmt", "biome", "prettier", stop_after_first = true },
+		markdown = { "oxfmt", "prettier", stop_after_first = true },
+		json = { "oxfmt", "biome", "prettier", stop_after_first = true },
 		rust = { "rustfmt" },
 		go = { "gofmt" },
 		sh = { "shfmt" },
 		astro = { "prettier" },
+		ruby = { "rubyfmt" },
+		gleam = { "gleam" },
 	},
 
 	-- adding same formatter for multiple filetypes can look too much work for some
@@ -39,4 +43,4 @@ local options = {
 	},
 }
 
-require("conform").setup(options)
+return options

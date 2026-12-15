@@ -45,6 +45,9 @@ require("lazy").setup({
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
 
+-- Match the editor background when NvChad's tab highlights are transparent.
+vim.api.nvim_set_hl(0, "TabLineFill", { link = "Normal" })
+
 require "nvchad.autocmds"
 require("telescope").load_extension "fzf"
 
@@ -53,5 +56,3 @@ vim.schedule(function()
 end)
 
 require "globals"
-
-require "configs.conform"

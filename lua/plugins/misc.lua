@@ -57,8 +57,8 @@ return {
 	{
 		"lukas-reineke/indent-blankline.nvim",
 		opts = {
-			indent = { char = "│", highlight = "IblChar" },
-			scope = { char = "│", highlight = "IblScopeChar", show_start = false, show_end = false },
+			-- Keep NvChad's theme highlights and only override the scope markers.
+			scope = { show_start = false, show_end = false },
 		},
 	},
 	{
